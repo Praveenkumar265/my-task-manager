@@ -1,0 +1,393 @@
+/* ═══════════════════════════════════════════════════════════════
+   TaskFlow — Global Design System
+   Background: Dark navy + aurora/mesh gradient blobs
+   (teal · yellow-green · orange · magenta — matching ref image)
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Base Colors ───────────────────────────────── */
+  --bg-primary:       #080e1a;   /* deep navy, same as image base */
+  --bg-secondary:     rgba(8, 14, 26, 0.70);
+  --bg-tertiary:      rgba(255, 255, 255, 0.06);
+  --bg-card:          rgba(10, 18, 35, 0.65);
+  --bg-card-hover:    rgba(15, 25, 50, 0.80);
+  --bg-modal:         rgba(10, 18, 35, 0.95);
+  --bg-input:         rgba(255, 255, 255, 0.07);
+
+  /* ── Borders ────────────────────────────────────── */
+  --border-color:      rgba(255, 255, 255, 0.09);
+  --border-color-glow: rgba(99, 102, 241, 0.45);
+
+  /* ── Text ───────────────────────────────────────── */
+  --text-primary:   #f0f4ff;
+  --text-secondary: #94a3b8;
+  --text-muted:     #546076;
+
+  /* ── Accent ─────────────────────────────────────── */
+  --accent-primary:        #6366f1;
+  --accent-primary-hover:  #4f46e5;
+  --accent-secondary:      #06b6d4;
+  --accent-gradient:       linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+  --accent-gradient-glow:  0 4px 24px rgba(99, 102, 241, 0.40);
+
+  /* ── Status ─────────────────────────────────────── */
+  --status-todo:      #64748b;
+  --status-inprogress:#3b82f6;
+  --status-review:    #f59e0b;
+  --status-completed: #10b981;
+
+  /* ── Priority ───────────────────────────────────── */
+  --priority-low:    #10b981;
+  --priority-medium: #3b82f6;
+  --priority-high:   #f59e0b;
+  --priority-urgent: #ef4444;
+
+  /* ── Shadows ────────────────────────────────────── */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+
+  /* ── Misc ───────────────────────────────────────── */
+  --glass-backdrop:          blur(18px);
+  --radius-sm:               8px;
+  --radius-md:               14px;
+  --radius-lg:               20px;
+  --radius-full:             9999px;
+  --sidebar-width:           260px;
+  --sidebar-width-collapsed: 72px;
+}
+
+/* ── Light theme override ──────────────────────────────────── */
+[data-theme="light"] {
+  --bg-primary:    #f0f4ff;
+  --bg-secondary:  #ffffff;
+  --bg-tertiary:   #e8eef8;
+  --bg-card:       rgba(255, 255, 255, 0.88);
+  --bg-card-hover: rgba(240, 244, 255, 0.95);
+  --bg-modal:      #ffffff;
+  --bg-input:      #edf2ff;
+
+  --border-color:      rgba(0, 0, 0, 0.09);
+  --border-color-glow: rgba(99, 102, 241, 0.35);
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.10);
+  --shadow-lg: 0 10px 28px rgba(0,0,0,0.14);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════════ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BODY — Aurora / Mesh-Gradient Background
+   (replicates the reference image: dark navy base with
+    teal top-left, yellow-green top-center, orange-red
+    right, pink-magenta bottom-right glow blobs)
+   ═══════════════════════════════════════════════════════ */
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+
+  /* Base dark navy */
+  background-color: #080e1a;
+
+  /* Layered aurora blobs — matching the screenshot exactly */
+  background-image:
+    /* Teal / cyan — top-left */
+    radial-gradient(ellipse 55% 45% at 12% 10%,
+      rgba(0, 188, 212, 0.38) 0%,
+      transparent 70%),
+    /* Yellow-green — top-center-right */
+    radial-gradient(ellipse 50% 40% at 52% 8%,
+      rgba(180, 210, 0, 0.30) 0%,
+      transparent 65%),
+    /* Warm orange — center-right */
+    radial-gradient(ellipse 48% 50% at 80% 38%,
+      rgba(255, 110, 30, 0.34) 0%,
+      transparent 70%),
+    /* Pink / magenta — bottom-right */
+    radial-gradient(ellipse 50% 45% at 78% 82%,
+      rgba(220, 40, 180, 0.32) 0%,
+      transparent 68%),
+    /* Subtle teal — bottom-left anchor */
+    radial-gradient(ellipse 40% 35% at 5% 90%,
+      rgba(0, 150, 180, 0.18) 0%,
+      transparent 70%);
+}
+
+/* Light theme keeps a clean white background */
+[data-theme="light"] body,
+[data-theme="light"] #root {
+  background-image: none;
+  background-color: var(--bg-primary);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════════════ */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  /* The app area itself is transparent so the body mesh shows through */
+  background: transparent;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  /* Subtle dark veil so card content stays readable */
+  background: rgba(8, 14, 26, 0.18);
+}
+
+/* ═══════════════════════════════════════════════════════
+   GLASS CARD  (key component for aurora look)
+   ═══════════════════════════════════════════════════════ */
+.glass-card {
+  background: rgba(10, 18, 35, 0.55);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.30);
+  box-shadow:
+    0 12px 44px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* ═══════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════ */
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--accent-gradient-glow);
+  transition: all 0.22s ease;
+  font-family: inherit;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.50);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+  font-family: inherit;
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-icon:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════
+   BADGES
+   ═══════════════════════════════════════════════════════ */
+.badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge-low     { background: rgba(16,185,129,0.15); color: #10b981; }
+.badge-medium  { background: rgba(59,130,246,0.15);  color: #3b82f6; }
+.badge-high    { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+.badge-urgent  { background: rgba(239,68,68,0.15);   color: #ef4444; }
+
+.badge-todo      { background: rgba(100,116,139,0.15); color: #94a3b8; }
+.badge-inprogress{ background: rgba(59,130,246,0.15);  color: #60a5fa; }
+.badge-review    { background: rgba(245,158,11,0.15);  color: #fbbf24; }
+.badge-completed { background: rgba(16,185,129,0.15);  color: #34d399; }
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: scale(1)   translate(0px, 0px);    }
+  33%       { transform: scale(1.06) translate(18px, -12px); }
+  66%       { transform: scale(0.96) translate(-12px, 16px); }
+}
+
+@keyframes auroraShift {
+  0%   { background-position: 0% 50%;   }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%;   }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animated aurora blobs used in auth pages */
+.aurora-blob {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(72px);
+  animation: blobFloat 12s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE FAB & RESPONSIVE
+   ═══════════════════════════════════════════════════════ */
+.mobile-fab {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--accent-gradient);
+  color: white;
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.55);
+  border: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mobile-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 36px rgba(99, 102, 241, 0.65);
+}
+
+/* Hide desktop sidebar on mobile, show bottom nav */
+@media (max-width: 768px) {
+  .app-container   { flex-direction: column; }
+  .mobile-fab      { display: flex; }
+  .main-content    { padding-bottom: 80px; }
+  .auth-left-panel { display: none !important; }
+  .desktop-only    { display: none !important; }
+}
+
+@media (min-width: 769px) {
+  .mobile-only { display: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   AURORA AUTH PAGE BACKDROP
+   Full-screen animated mesh for login / register pages
+   ═══════════════════════════════════════════════════════ */
+.aurora-page {
+  position: relative;
+  min-height: 100vh;
+  background: transparent;   /* the body mesh gradient shows through */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Individual coloured blobs (add via className="aurora-blob" + style) */
+.blob-teal {
+  background: radial-gradient(circle, rgba(0, 212, 200, 0.55), transparent 70%);
+  animation-delay: 0s;
+}
+.blob-yellow {
+  background: radial-gradient(circle, rgba(190, 220, 0, 0.45), transparent 70%);
+  animation-delay: -4s;
+}
+.blob-orange {
+  background: radial-gradient(circle, rgba(255, 110, 30, 0.50), transparent 70%);
+  animation-delay: -8s;
+}
+.blob-magenta {
+  background: radial-gradient(circle, rgba(220, 40, 200, 0.48), transparent 70%);
+  animation-delay: -2s;
+}
